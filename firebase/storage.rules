@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isSafeAsset() {
+      return request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*|application/pdf|text/plain|video/mp4');
+    }
+
+    match /avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.size <= 2 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /course-assets/{courseId}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn() && isSafeAsset();
+      allow delete: if isSignedIn();
+    }
+
+    match /submissions/{assignmentId}/{studentId}/{fileName} {
+      allow read: if isSignedIn() && request.auth.uid == studentId;
+      allow write: if isSignedIn() && request.auth.uid == studentId && isSafeAsset();
+      allow delete: if isSignedIn() && request.auth.uid == studentId;
+    }
+  }
+}

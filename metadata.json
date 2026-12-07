@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Learning",
+  "description": "Full-stack interactive digital learning platform with Visual Learning Studio, adaptive lessons, programming laboratory, and role-based workspaces for students, teachers, parents, and administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

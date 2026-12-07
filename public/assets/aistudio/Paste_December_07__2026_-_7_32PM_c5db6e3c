@@ -1,0 +1,1739 @@
+# PROJECT: NEXT-GENERATION INTERACTIVE SCHOOL LEARNING SYSTEM
+## A Complete, Intelligent, Interactive, Full-Stack Digital Education Platform
+
+You are not being asked to create a simple educational website, a static dashboard, a school management template, or a frontend prototype.
+
+You are being instructed to design, engineer, implement, test, optimize, and deliver a complete, realistic, production-quality educational technology platform.
+
+Take the time necessary to think deeply, make excellent architectural decisions, and implement the most complete and polished product possible.
+
+Do not rush.
+
+Do not prioritize generating code quickly over generating correct, maintainable, secure, and functional code.
+
+Do not stop after producing a design proposal.
+
+Do not merely explain how the application could be built.
+
+Actually build the application, implement its features, create its project files, connect its systems where possible, test its functionality, and prepare it for local development and production deployment.
+
+The goal is to create an exceptional digital learning platform inspired by the educational philosophy and interactive learning experience of Khan Academy, while developing an entirely original brand, design language, interface, content structure, and user experience.
+
+Do not copy Khan Academy's branding, source code, proprietary assets, exact layouts, or visual identity.
+
+Create an independent educational platform that could realistically become a serious product used by students, teachers, parents, schools, and educational institutions.
+
+I want something that looks, feels, and behaves like a professionally engineered educational technology company built it.
+
+# 1. THE PRODUCT VISION
+
+Create a comprehensive interactive learning platform where learners can:
+
+- Discover subjects.
+- Explore courses.
+- Study structured lessons.
+- Watch educational videos.
+- Read interactive explanations.
+- Explore visual demonstrations.
+- Solve exercises.
+- Take quizzes.
+- Complete examinations.
+- Practice programming.
+- Perform interactive science experiments.
+- Track learning progress.
+- Earn achievements.
+- Build consistent study habits.
+- Identify knowledge gaps.
+- Receive personalized learning recommendations.
+- Continue learning from where they stopped.
+
+The platform must make learning engaging, understandable, accessible, and measurable.
+
+The application must support different types of learners, educational levels, and learning speeds.
+
+The experience should feel like an actual online learning ecosystem rather than a collection of disconnected educational pages.
+
+# 2. BRAND AND CREATIVE DIRECTION
+
+First establish a completely original product identity.
+
+Create an excellent name, logo direction, color system, typography, iconography, and visual language.
+
+Do not use a generic school website template.
+
+The platform should feel modern, intelligent, welcoming, trustworthy, and professional.
+
+Recommended design direction:
+
+- Premium educational technology aesthetic.
+- Clean, spacious layouts.
+- Beautiful typography.
+- Carefully controlled colors.
+- Soft but purposeful shadows.
+- Refined cards.
+- Excellent information hierarchy.
+- Clear visual feedback.
+- Subtle micro-interactions.
+- Beautiful charts and progress visualizations.
+- Consistent iconography.
+- Excellent responsive layouts.
+
+The visual experience must balance friendliness and professionalism.
+
+Avoid childish interfaces that make older students feel uncomfortable.
+
+Avoid corporate interfaces that make younger students feel intimidated.
+
+Use a flexible design system that can support different educational audiences.
+
+Support light and dark themes.
+
+Create consistent design tokens for:
+
+- Colors.
+- Typography.
+- Spacing.
+- Border radii.
+- Shadows.
+- Layout widths.
+- Component sizes.
+- Animation timings.
+- Focus states.
+- Disabled states.
+- Error states.
+- Success states.
+
+Every screen must feel like part of one coherent product.
+
+# 3. USER ROLES AND PERMISSIONS
+
+Build the platform around clearly separated user roles.
+
+At minimum, support:
+
+## A. STUDENT
+
+Students should be able to:
+
+- Create an account.
+- Sign in.
+- Set up their learning profile.
+- Select their educational level.
+- Choose subjects.
+- Discover courses.
+- Enroll in courses.
+- Start lessons.
+- Complete learning activities.
+- Submit exercises.
+- Take quizzes.
+- Complete assessments.
+- Track progress.
+- View achievements.
+- Bookmark lessons.
+- Save notes.
+- View learning history.
+- Manage study goals.
+- Continue unfinished lessons.
+- Receive appropriate notifications.
+
+Students must only access information and actions permitted by their role.
+
+## B. TEACHER
+
+Teachers should have a dedicated dashboard.
+
+They should be able to:
+
+- Create courses.
+- Create lessons.
+- Organize learning materials.
+- Add videos and images.
+- Create quizzes.
+- Create assignments.
+- Create examinations.
+- Manage question banks.
+- Create classes.
+- Invite students.
+- Manage enrollments.
+- Review submissions.
+- Grade work.
+- Provide feedback.
+- Track class performance.
+- Identify students who need additional support.
+- View learning analytics.
+- Publish and unpublish content.
+
+Teachers must not have unrestricted administrative privileges.
+
+## C. PARENT OR GUARDIAN
+
+Where enabled, parents and guardians should be able to:
+
+- Link to authorized student accounts.
+- View learning progress.
+- View completed lessons.
+- Monitor learning goals.
+- See assessment results where permitted.
+- Receive appropriate progress reports.
+- Manage permitted notification preferences.
+
+Do not expose private student information to unauthorized people.
+
+Parent access must require an appropriate verified linking and authorization process.
+
+## D. ADMINISTRATOR
+
+Administrators should have a secure administration dashboard.
+
+They should be able to:
+
+- Manage users.
+- Manage roles and permissions.
+- Manage subjects.
+- Manage courses.
+- Manage categories.
+- Manage educational content.
+- Review reported content.
+- Manage schools and classes.
+- Monitor platform activity.
+- View platform analytics.
+- Configure platform settings.
+- Manage announcements.
+- Manage account status.
+- Review security-relevant events.
+
+Administrative operations must be protected by server-side authorization.
+
+Never rely on hiding frontend buttons as a security mechanism.
+
+# 4. AUTHENTICATION AND ACCOUNT MANAGEMENT
+
+Implement a real authentication architecture.
+
+Support:
+
+- Email and password registration.
+- Email and password login.
+- Logout.
+- Email verification.
+- Password reset.
+- Session persistence.
+- Protected routes.
+- Role-based authorization.
+- Account settings.
+- Profile management.
+- Secure account deletion where appropriate.
+
+Google sign-in may be implemented if the required provider configuration is available.
+
+Do not expose authentication secrets.
+
+Do not store plain-text passwords.
+
+Use a trusted authentication provider.
+
+Preferred backend direction:
+
+Firebase Authentication, Firestore, and Firebase Storage are suitable options for the initial implementation.
+
+You may choose a better architecture if there is a compelling technical reason, but explain the trade-offs and implement it consistently.
+
+Design authentication so the application can support future expansion without rewriting its entire architecture.
+
+If external credentials are unavailable:
+
+- Build the complete authentication integration.
+- Provide a clearly labeled local development mode.
+- Use a secure, isolated mock authentication adapter only for development.
+- Make the distinction between mock and real authentication obvious.
+- Never present mock authentication as production authentication.
+- Document the exact steps needed to activate real authentication.
+
+Do not introduce hardcoded administrator accounts or universal passwords.
+
+# 5. SUBJECTS AND EDUCATIONAL CONTENT
+
+Build a flexible subject and course management system.
+
+Include example subject categories such as:
+
+- Mathematics.
+- Physics.
+- Chemistry.
+- Biology.
+- Computer Science.
+- Programming.
+- English.
+- Geography.
+- History.
+- General Science.
+
+Make subjects configurable.
+
+The platform must not be permanently limited to these categories.
+
+Support different educational levels and curricula through configurable structures.
+
+For example:
+
+Education level → Grade or Year → Subject → Course → Unit → Lesson → Learning Activity.
+
+The exact hierarchy should be flexible enough to support primary education, secondary education, and advanced learning.
+
+Include a content management system so authorized teachers and administrators can add, edit, publish, archive, and organize educational materials.
+
+Never hardcode every course directly into React components.
+
+Use centralized data models and database-backed content.
+
+# 6. INTERACTIVE LESSON PLAYER
+
+This is one of the most important features.
+
+Build a sophisticated lesson experience.
+
+A lesson may contain multiple content blocks, including:
+
+- Written explanations.
+- Images.
+- Diagrams.
+- Educational videos.
+- Audio explanations.
+- Interactive visualizations.
+- Step-by-step examples.
+- Mathematical formulas.
+- Code examples.
+- Exercises.
+- Knowledge checks.
+- Summaries.
+- Further reading.
+
+Create a structured lesson player.
+
+The lesson player must support:
+
+- Previous and next lesson navigation.
+- Lesson progress.
+- Section navigation.
+- Bookmarking.
+- Personal notes.
+- Completion status.
+- Resume functionality.
+- Video playback controls.
+- Responsive content layouts.
+- Accessibility controls.
+
+Students should not have to scroll through enormous unstructured walls of text.
+
+Break learning content into manageable sections.
+
+Use illustrations and interactive examples where they genuinely improve understanding.
+
+Include clear learning objectives.
+
+At the end of lessons, include a summary and an appropriate knowledge check.
+
+Save learning progress reliably.
+
+If the learner leaves halfway through a lesson, they should be able to resume where they stopped.
+
+# 7. INTERACTIVE MATHEMATICS LEARNING
+
+Build a particularly strong mathematics learning environment.
+
+Support topics such as:
+
+- Arithmetic.
+- Fractions.
+- Decimals.
+- Percentages.
+- Algebra.
+- Geometry.
+- Trigonometry.
+- Statistics.
+- Probability.
+- Calculus.
+- Discrete mathematics.
+
+Implement an interactive mathematics experience with:
+
+- Beautiful mathematical notation.
+- Step-by-step solutions.
+- Interactive graphs.
+- Number lines.
+- Geometry visualizations.
+- Equation solving exercises.
+- Fraction visualizations.
+- Function plotting.
+- Interactive coordinate planes.
+- Mathematical quizzes.
+
+Use MathJax or KaTeX for mathematical notation.
+
+Use suitable visualization libraries or custom SVG/Canvas implementations where appropriate.
+
+Students should be able to interact with mathematical concepts rather than only read explanations.
+
+For example:
+
+When studying fractions, allow students to manipulate visual fraction representations.
+
+When studying geometry, allow them to manipulate shapes and explore angles.
+
+When studying functions, allow them to change values and see how graphs respond.
+
+When solving equations, allow them to work through steps and receive feedback.
+
+Do not automatically reveal the complete solution before the student has attempted the exercise.
+
+# 8. INTERACTIVE SCIENCE LEARNING
+
+Build an interactive science learning environment.
+
+Support:
+
+- Physics.
+- Chemistry.
+- Biology.
+- General science.
+
+Create suitable visual demonstrations.
+
+Examples:
+
+PHYSICS:
+- Motion.
+- Velocity.
+- Acceleration.
+- Gravity.
+- Forces.
+- Energy.
+- Electricity.
+- Waves.
+- Optics.
+
+CHEMISTRY:
+- Atomic structures.
+- Periodic table.
+- Chemical bonding.
+- Molecular structures.
+- Chemical reactions.
+- Balancing equations.
+
+BIOLOGY:
+- Cell structures.
+- Human body systems.
+- Genetics.
+- Ecosystems.
+- Photosynthesis.
+- Biological processes.
+
+Use appropriate SVG, Canvas, Three.js, or other lightweight interactive visualization techniques.
+
+Examples:
+
+- A student changes the angle of a projectile and sees its trajectory.
+- A student changes the mass of an object and explores the effect on motion.
+- A student explores the structure of an atom.
+- A student manipulates molecular structures.
+- A student explores cell components.
+
+Scientific demonstrations must be based on valid underlying principles.
+
+Clearly distinguish simplified educational models from exact scientific simulations.
+
+Do not present misleading results as scientifically accurate.
+
+# 9. INTERACTIVE PROGRAMMING LEARNING
+
+Build a functional programming education environment.
+
+Support languages through a configurable course structure.
+
+Initial subjects may include:
+
+- Python.
+- JavaScript.
+- HTML.
+- CSS.
+- C.
+- Java.
+
+Include:
+
+- Programming lessons.
+- Syntax explanations.
+- Code examples.
+- Coding exercises.
+- Practice problems.
+- Automated evaluation.
+- Hints.
+- Expected outputs.
+- Learning progress.
+
+Create a proper code editor experience.
+
+Recommended technology:
+
+Monaco Editor or CodeMirror, depending on bundle size and implementation requirements.
+
+Students should be able to write code, edit it, and submit exercises.
+
+IMPORTANT SECURITY REQUIREMENT:
+
+Never execute arbitrary student-submitted code directly inside the main application server.
+
+For an initial implementation, use a safe, isolated execution strategy.
+
+For JavaScript exercises, a carefully sandboxed browser worker may be appropriate, with strict resource and execution limits.
+
+For Python, C, Java, and other languages, use a properly isolated execution service or a secure external code execution provider.
+
+If an execution service requires an API key, explain the requirement and ask for the configuration when necessary.
+
+Do not pretend that all programming languages execute successfully if their execution infrastructure is not implemented.
+
+Provide a working editor and honest execution availability states.
+
+Keep the architecture ready for additional programming languages.
+
+# 10. QUIZZES, EXERCISES, AND EXAMINATIONS
+
+Implement a complete assessment system.
+
+Support:
+
+- Multiple-choice questions.
+- Multiple-select questions.
+- True or false.
+- Short-answer questions.
+- Numerical questions.
+- Fill-in-the-blank questions.
+- Matching questions.
+- Ordering questions.
+- Code submission questions.
+- Image-based questions.
+
+Provide:
+
+- Question instructions.
+- Answer validation.
+- Hints.
+- Attempt tracking.
+- Scoring.
+- Feedback.
+- Explanations.
+- Time limits where appropriate.
+- Assessment summaries.
+- Retake policies.
+- Teacher grading for manually assessed questions.
+
+Do not reveal answers prematurely.
+
+Where appropriate, allow students to retry questions.
+
+After submission, explain why an answer was correct or incorrect.
+
+Avoid making assessments unnecessarily stressful.
+
+Make the experience educational rather than simply score-oriented.
+
+Store assessment attempts and results in a structured, reliable format.
+
+# 11. PERSONALIZED LEARNING ENGINE
+
+Create a meaningful personalized learning system.
+
+The system should use available student learning data to provide relevant recommendations.
+
+Consider:
+
+- Subjects studied.
+- Lessons completed.
+- Assessment results.
+- Repeated mistakes.
+- Time spent learning.
+- Knowledge gaps.
+- Learning goals.
+- Previous learning activity.
+
+Generate recommendations such as:
+
+- Continue your current lesson.
+- Review a previously misunderstood concept.
+- Practice a related skill.
+- Try a more challenging exercise.
+- Revisit a prerequisite topic.
+
+Start with a transparent rule-based recommendation engine.
+
+Do not require a paid AI API to make the basic personalized learning system work.
+
+Create a clean recommendation engine architecture that can later integrate AI services.
+
+If an AI integration is proposed, ask me before requiring an API key or paid service.
+
+Do not transmit student information to third-party AI services without appropriate authorization, privacy controls, and configuration.
+
+Recommendations must be explainable and should not permanently label students as weak or incapable.
+
+# 12. STUDENT DASHBOARD
+
+Build an exceptionally polished student dashboard.
+
+It should include:
+
+- Welcome message.
+- Learning overview.
+- Continue learning.
+- Enrolled courses.
+- Subject progress.
+- Weekly learning activity.
+- Study goals.
+- Upcoming assignments.
+- Recent assessment results.
+- Recommended lessons.
+- Achievements.
+- Learning streaks.
+- Saved lessons.
+- Recent activity.
+
+Use meaningful charts and visualizations.
+
+Do not overload the dashboard.
+
+Prioritize the most important next action: helping the student continue learning.
+
+Every dashboard section must use real data from the available backend or clearly labeled demo data.
+
+Never display invented progress as if it belonged to a real student.
+
+# 13. TEACHER DASHBOARD
+
+Build a complete teacher workspace.
+
+Include:
+
+- Teaching overview.
+- Classes.
+- Student lists.
+- Course management.
+- Lesson editor.
+- Quiz builder.
+- Assignment management.
+- Question bank.
+- Submission review.
+- Grading interface.
+- Feedback tools.
+- Class performance.
+- Learning analytics.
+- Announcements.
+
+Teachers should be able to create content through a proper interface.
+
+Do not require editing source code to add a new lesson.
+
+Create reusable content editors and assessment builders.
+
+Support drafts, publishing, and archiving.
+
+Implement server-side permissions for every teacher action.
+
+# 14. PARENT AND GUARDIAN DASHBOARD
+
+Create a clean parent/guardian experience.
+
+Include:
+
+- Authorized linked students.
+- Learning progress.
+- Completed courses.
+- Recent achievements.
+- Assignment summaries.
+- Assessment reports.
+- Study goals.
+- Appropriate notifications.
+
+Only show data that the guardian is authorized to access.
+
+Do not expose private messages, sensitive notes, or unnecessary personal information.
+
+# 15. ADMINISTRATION DASHBOARD
+
+Create a complete administrative workspace.
+
+Include:
+
+- Platform overview.
+- User management.
+- Role management.
+- Course management.
+- Subject management.
+- School management.
+- Class management.
+- Content moderation.
+- Announcements.
+- Platform settings.
+- Audit events.
+- System health information.
+- Storage usage where available.
+
+Use appropriate administrative access controls.
+
+Destructive operations must require confirmation.
+
+Provide search, filtering, sorting, pagination, and useful empty states.
+
+Do not expose internal security information to ordinary users.
+
+# 16. REAL BACKEND AND DATABASE ARCHITECTURE
+
+The application must be designed as a real full-stack product.
+
+Do not build an architecture where every important feature is permanently stored in hardcoded JavaScript arrays.
+
+Preferred architecture:
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+
+Backend:
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions where server-side logic is necessary.
+
+You may recommend an alternative if it materially improves the project.
+
+The architecture must support:
+
+- Authentication.
+- User profiles.
+- Roles.
+- Schools.
+- Classes.
+- Courses.
+- Subjects.
+- Lessons.
+- Lesson content blocks.
+- Enrollments.
+- Progress records.
+- Quizzes.
+- Questions.
+- Attempts.
+- Assessment results.
+- Assignments.
+- Submissions.
+- Teacher feedback.
+- Parent-student relationships.
+- Notifications.
+- Bookmarks.
+- Notes.
+- Achievements.
+- Learning recommendations.
+- Administrative settings.
+
+Create a sensible database schema.
+
+Use clear relationships and identifiers.
+
+Avoid unnecessarily duplicating large content objects.
+
+Design database queries carefully.
+
+Use pagination for large collections.
+
+Avoid expensive unbounded listeners.
+
+Use appropriate indexes.
+
+Implement appropriate server-side data validation.
+
+Use transactions or atomic operations where necessary.
+
+Use server timestamps for important records.
+
+Do not trust client-submitted role information, scores, permissions, or ownership.
+
+# 17. STORAGE AND FILE MANAGEMENT
+
+Implement a real storage architecture.
+
+Support appropriate educational assets:
+
+- Profile pictures.
+- Course thumbnails.
+- Lesson images.
+- Educational videos.
+- Teacher-uploaded documents.
+- Assignment attachments.
+- Supporting resources.
+
+Use Firebase Storage or an appropriately selected storage provider.
+
+Implement:
+
+- File type validation.
+- File size limits.
+- Secure upload paths.
+- Access control.
+- Upload progress.
+- Error handling.
+- Safe download permissions.
+- File deletion.
+- Storage organization.
+
+Never assume that a file is safe because it was uploaded through the frontend.
+
+Validate uploads on the server where appropriate.
+
+Do not store large binary files directly inside ordinary database documents.
+
+If storage credentials are unavailable, build the complete integration structure and provide a clearly labeled local development storage adapter.
+
+# 18. APPLICATION ARCHITECTURE AND CODE QUALITY
+
+This is extremely important.
+
+Write clean, pure, professional, maintainable code.
+
+The code must be understandable and organized.
+
+Do not create one enormous component containing the entire application.
+
+Do not create hundreds of tiny unnecessary files.
+
+Use a balanced architecture.
+
+Separate:
+
+- UI components.
+- Application logic.
+- Authentication.
+- Data access.
+- Backend services.
+- Validation.
+- State management.
+- Domain models.
+- Utilities.
+- Configuration.
+- Educational content.
+- Feature-specific functionality.
+
+Use:
+
+- TypeScript strict mode.
+- Reusable components.
+- Explicit types.
+- Clear interfaces.
+- Consistent naming.
+- Small focused functions.
+- Proper error handling.
+- Dependency injection or adapters where useful.
+- Centralized configuration.
+- Reusable validation schemas.
+
+Avoid:
+
+- Excessive any types.
+- Duplicate code.
+- Unnecessary dependencies.
+- Unnecessary abstractions.
+- Global mutable state.
+- Hardcoded credentials.
+- Hardcoded URLs.
+- Hardcoded user roles.
+- Hardcoded course content.
+- Hardcoded API responses presented as real data.
+- Placeholder functions pretending to perform real operations.
+- Unnecessary complexity.
+
+Use environment variables and configuration files for values that vary between environments.
+
+Keep all secrets out of frontend bundles.
+
+# 19. CONFIGURATION AND INTEGRATION MANAGEMENT
+
+Before implementing integrations that require external services, determine exactly what is needed.
+
+Possible integrations include:
+
+- Firebase.
+- Google authentication.
+- Video hosting.
+- Email delivery.
+- Push notifications.
+- AI-powered tutoring.
+- Programming execution.
+- Analytics.
+- Error monitoring.
+
+Do not automatically introduce paid APIs.
+
+Prefer built-in capabilities and free or low-cost infrastructure.
+
+If an API is genuinely necessary, explain:
+
+1. Why it is needed.
+2. Which feature depends on it.
+3. Whether a free alternative exists.
+4. Whether the application can work without it.
+5. What configuration is required.
+6. Whether it introduces recurring costs.
+
+Ask me for the required API credentials only when genuinely necessary.
+
+Never ask me to paste private secrets into source files.
+
+Use environment variables and provider configuration.
+
+Create a complete .env.example with placeholder variable names and explanations, but never actual secrets.
+
+Create an integration status system so missing services are clearly identified.
+
+The application must not crash merely because an optional integration is unavailable.
+
+# 20. OFFLINE AND LOCAL DEVELOPMENT
+
+The application must work immediately when opened in Visual Studio Code.
+
+This is a strict requirement.
+
+I want to be able to:
+
+1. Download or clone the GitHub repository.
+2. Open it in VS Code.
+3. Install dependencies.
+4. Configure optional environment variables.
+5. Run the development server.
+6. Open the application in a browser.
+7. Explore the available functionality.
+
+Provide an appropriate local development mode.
+
+Where backend credentials are unavailable, implement an honest development adapter.
+
+Use local persistence only for appropriate development data.
+
+Clearly separate local demo data from real cloud data.
+
+Never silently switch a production user into a fake backend.
+
+Do not require paid subscriptions just to start the project.
+
+If an optional backend service is missing, show a useful setup message and preserve functionality that does not depend on it.
+
+The architecture must make it straightforward to replace development adapters with real production services.
+
+# 21. SECURITY — HIGHEST PRIORITY
+
+Security must be considered from the beginning, not added at the end.
+
+The platform may contain student accounts and information about minors.
+
+Treat privacy and data protection as critical requirements.
+
+Implement:
+
+## Authentication security
+
+- Trusted authentication provider.
+- Secure session handling.
+- Password reset through the provider.
+- Email verification where appropriate.
+- Proper logout.
+- Protected routes.
+- Secure account recovery.
+
+## Authorization security
+
+- Role-based access control.
+- Server-side permission checks.
+- Ownership validation.
+- School and class access boundaries.
+- Parent-student authorization.
+- Teacher class restrictions.
+- Administrative access restrictions.
+
+## Database security
+
+Create restrictive Firestore security rules.
+
+Implement least-privilege access.
+
+Validate ownership.
+
+Prevent students from modifying their own official grades or privileged account roles.
+
+Prevent teachers from accessing unrelated classes.
+
+Prevent unauthorized guardians from accessing student information.
+
+Prevent users from reading other users' private records.
+
+Test security rules using the Firebase Emulator Suite where possible.
+
+Do not use unrestricted development rules in production.
+
+## General application security
+
+- Validate inputs.
+- Sanitize untrusted content.
+- Prevent cross-site scripting.
+- Prevent injection attacks.
+- Use safe URL validation.
+- Protect sensitive operations.
+- Rate-limit sensitive endpoints.
+- Protect contact and authentication-related forms.
+- Audit dependencies.
+- Avoid unnecessary third-party scripts.
+- Keep secrets on the server.
+- Configure appropriate security headers.
+- Avoid leaking internal error details.
+- Minimize personal data collection.
+
+## Student privacy
+
+Collect only information that is necessary.
+
+Avoid collecting unnecessary personal details.
+
+Do not expose student records publicly.
+
+Provide appropriate data deletion and retention mechanisms.
+
+Do not introduce behavioral advertising or unnecessary tracking.
+
+Consider applicable privacy laws and educational data protection requirements in the deployment jurisdiction.
+
+Do not claim legal compliance without actually reviewing the relevant requirements.
+
+# 22. DESIGN FOR REAL SCHOOLS AND REAL LEARNERS
+
+The application must be practical.
+
+Do not design it only for a beautiful demonstration.
+
+Consider real-world conditions:
+
+- Students with slow internet.
+- Students using inexpensive Android phones.
+- Students using shared computers.
+- Teachers managing multiple classes.
+- Students with disabilities.
+- Students who need more time.
+- Students who want to study independently.
+- Schools with different educational structures.
+
+Implement:
+
+- Responsive layouts.
+- Lightweight pages.
+- Optimized images.
+- Pagination.
+- Efficient data loading.
+- Accessible controls.
+- Clear navigation.
+- Readable content.
+- Useful error messages.
+- Empty states.
+- Loading skeletons.
+- Offline-friendly access to previously cached content where practical.
+
+Make the interface usable on small screens.
+
+Do not assume everyone has a powerful computer or unlimited data.
+
+# 23. NOTIFICATIONS AND LEARNING REMINDERS
+
+Build a notification system.
+
+Support relevant notifications such as:
+
+- New assignments.
+- Teacher feedback.
+- Course announcements.
+- Upcoming assessments.
+- Learning reminders.
+- Important account notifications.
+
+Provide:
+
+- In-app notifications.
+- Read/unread states.
+- Notification preferences.
+- Notification history.
+
+Push notifications can be integrated through Firebase Cloud Messaging when configured and supported.
+
+Do not require push notification permission immediately.
+
+Ask only when the feature is relevant.
+
+Do not send unnecessary or excessive notifications.
+
+# 24. ANALYTICS AND PROGRESS TRACKING
+
+Implement meaningful educational analytics.
+
+Student analytics:
+
+- Courses completed.
+- Lessons completed.
+- Assessment performance.
+- Subject progress.
+- Learning activity.
+- Knowledge gaps.
+- Study goals.
+- Improvement over time.
+
+Teacher analytics:
+
+- Class progress.
+- Assignment completion.
+- Assessment distributions.
+- Student participation.
+- Topics that may need additional teaching.
+- Students who may benefit from support.
+
+Administrator analytics:
+
+- Active users.
+- Course activity.
+- Platform usage.
+- Enrollment statistics.
+- Content statistics.
+
+Use accurate calculations.
+
+Clearly distinguish measured data from estimates.
+
+Do not create misleading charts using fabricated numbers.
+
+Do not expose identifiable student analytics to unauthorized users.
+
+# 25. GAMIFICATION
+
+Make learning engaging without turning it into an addictive or distracting experience.
+
+Implement appropriate features such as:
+
+- Learning streaks.
+- Achievement badges.
+- Course completion certificates.
+- Learning milestones.
+- Progress levels.
+- Study goals.
+- Optional challenges.
+- Personal bests.
+
+Avoid excessive notifications and manipulative engagement mechanisms.
+
+Do not penalize students harshly for missing a day.
+
+Do not make achievements more important than actual learning.
+
+Gamification should reinforce educational progress.
+
+# 26. ACCESSIBILITY
+
+Accessibility is a core requirement.
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Screen-reader support.
+- Accessible form labels.
+- Visible focus states.
+- Proper contrast.
+- Scalable typography.
+- Reduced-motion support.
+- Accessible charts where practical.
+- Captions and transcripts for supported videos.
+- Accessible mathematical content where possible.
+- Proper validation messages.
+- Logical heading hierarchy.
+
+Target WCAG 2.2 AA where practical.
+
+Do not assume that a visually attractive interface is automatically accessible.
+
+# 27. SEO AND PUBLIC CONTENT
+
+Make public educational content discoverable.
+
+Implement:
+
+- Proper page titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Sitemap.
+- robots.txt.
+- Canonical URLs.
+- Semantic page structure.
+- Appropriate structured data where relevant.
+
+Keep private dashboards, account pages, and personal student information out of public indexing.
+
+Make public course and educational pages accessible without exposing private records.
+
+# 28. PERFORMANCE AND LIGHTWEIGHT ENGINEERING
+
+Performance is a critical priority.
+
+The application should feel fast and responsive even on ordinary devices and slower connections.
+
+Do not build an unnecessarily heavy application.
+
+Implement:
+
+- Code splitting.
+- Lazy loading.
+- Route-based loading.
+- Image optimization.
+- Proper caching.
+- Efficient database queries.
+- Pagination.
+- Debounced search.
+- Optimized component rendering.
+- Memoization where justified.
+- Efficient state management.
+- Appropriate bundle splitting.
+- Minimal dependencies.
+- Efficient charts.
+- Optimized educational visualizations.
+
+Avoid:
+
+- Loading every course immediately.
+- Downloading unnecessary assets.
+- Re-rendering entire dashboards for small changes.
+- Excessive animation.
+- Unbounded database listeners.
+- Unnecessary polling.
+- Massive components.
+- Duplicated data requests.
+- Excessive client-side processing.
+
+The platform should remain responsive while users navigate, complete exercises, and view analytics.
+
+Measure actual performance.
+
+Use Lighthouse and appropriate profiling tools.
+
+Target excellent Core Web Vitals.
+
+Do not claim performance scores that have not been measured.
+
+# 29. ERROR HANDLING AND APPLICATION RELIABILITY
+
+Handle failures carefully.
+
+Consider:
+
+- Network interruptions.
+- Authentication failures.
+- Database errors.
+- Storage errors.
+- Missing course content.
+- Invalid assessment submissions.
+- Video loading failures.
+- Missing environment variables.
+- Unauthorized access.
+- Expired sessions.
+- Invalid form submissions.
+
+Provide useful loading, empty, success, and error states.
+
+Use appropriate error boundaries.
+
+Do not silently ignore errors.
+
+Do not allow one failed optional feature to crash the entire application.
+
+Provide retry functionality where appropriate.
+
+Preserve unsaved work when safely possible.
+
+# 30. TESTING AND VERIFICATION
+
+Do not assume code is correct because it has been generated.
+
+Test the actual application.
+
+Use appropriate tools:
+
+- TypeScript compiler.
+- ESLint.
+- Prettier.
+- Vitest.
+- React Testing Library.
+- Playwright.
+- Firebase Emulator Suite where applicable.
+
+Test the following:
+
+AUTHENTICATION:
+- Registration.
+- Login.
+- Logout.
+- Password reset.
+- Session persistence.
+- Protected routes.
+- Role restrictions.
+
+LEARNING:
+- Course browsing.
+- Enrollment.
+- Lesson navigation.
+- Lesson completion.
+- Bookmarking.
+- Notes.
+- Progress persistence.
+
+ASSESSMENTS:
+- Question rendering.
+- Answer submission.
+- Scoring.
+- Feedback.
+- Retakes.
+- Teacher grading.
+
+TEACHER:
+- Course creation.
+- Lesson editing.
+- Publishing.
+- Assignment creation.
+- Submission review.
+
+ADMINISTRATION:
+- User management.
+- Role restrictions.
+- Content management.
+- Administrative permissions.
+
+SECURITY:
+- Unauthorized access.
+- Cross-user data access.
+- Role escalation attempts.
+- Invalid data submissions.
+- Storage permissions.
+
+RESPONSIVENESS:
+- Desktop.
+- Laptop.
+- Tablet.
+- Smartphone.
+
+PERFORMANCE:
+- Initial loading.
+- Navigation.
+- Course browsing.
+- Lesson interaction.
+- Large course lists.
+
+Fix discovered errors.
+
+Do not disable tests merely to make the build pass.
+
+Do not hide TypeScript errors.
+
+Do not claim that security tests passed unless they were executed.
+
+# 31. GITHUB AND SOURCE CODE QUALITY
+
+The project must be ready to upload to GitHub.
+
+Include:
+
+- Complete source code.
+- README.md.
+- .gitignore.
+- LICENSE.
+- .env.example.
+- Dependency lockfile.
+- Setup documentation.
+- Deployment instructions.
+- Database documentation.
+- Security rules.
+- Testing instructions.
+
+Do not commit:
+
+- API keys.
+- Firebase private service-account credentials.
+- Passwords.
+- Private certificates.
+- Secret environment files.
+- User data.
+- Local databases containing real personal information.
+
+Make the repository clean and professional.
+
+The README must be exceptionally detailed.
+
+# 32. DEPLOYMENT TO VERCEL AND NETLIFY
+
+Make deployment straightforward.
+
+The project must be prepared for:
+
+- Local development.
+- GitHub.
+- Vercel.
+- Netlify.
+
+Configure:
+
+- Production builds.
+- Correct routing.
+- Asset paths.
+- Environment variables.
+- Caching.
+- Security headers.
+- Error handling.
+- Production configuration.
+
+Document every required environment variable.
+
+Provide deployment instructions for both hosting platforms.
+
+Explain any backend setup that must be completed separately.
+
+If Firebase is used, explain:
+
+- Creating a Firebase project.
+- Enabling authentication.
+- Configuring Firestore.
+- Configuring Storage.
+- Applying security rules.
+- Creating necessary indexes.
+- Configuring authorized domains.
+- Setting up Cloud Functions if used.
+- Configuring local emulators.
+
+The application must not depend on the development server to work.
+
+Test the production build locally before declaring it complete.
+
+Ensure direct navigation to application routes works after deployment.
+
+# 33. COMPLETE README DOCUMENTATION
+
+Create a genuinely useful professional README.md.
+
+Include:
+
+1. Project name.
+2. Project overview.
+3. Product vision.
+4. Feature list.
+5. Screenshots section with clear instructions for adding screenshots.
+6. Technology stack.
+7. Architecture overview.
+8. Folder structure.
+9. Prerequisites.
+10. Installation instructions.
+11. Local development instructions.
+12. Environment variables.
+13. Authentication setup.
+14. Database setup.
+15. Storage setup.
+16. Security rules.
+17. Running tests.
+18. Production build.
+19. Vercel deployment.
+20. Netlify deployment.
+21. GitHub setup.
+22. Troubleshooting.
+23. Known limitations.
+24. Future integration points.
+25. License.
+
+Write instructions that a developer can actually follow.
+
+Do not write vague statements such as "configure Firebase as needed."
+
+Show exactly which configuration values are needed and where they belong, without exposing actual secrets.
+
+# 34. RECOMMENDED PROJECT STRUCTURE
+
+Create a clean and practical structure similar to:
+
+project-root/
+  public/
+    images/
+    icons/
+    assets/
+
+  src/
+    app/
+      App.tsx
+      routes/
+      providers/
+
+    components/
+      ui/
+      layout/
+      feedback/
+      forms/
+
+    features/
+      authentication/
+      dashboard/
+      subjects/
+      courses/
+      lessons/
+      mathematics/
+      science/
+      programming/
+      assessments/
+      assignments/
+      progress/
+      achievements/
+      notifications/
+      teacher/
+      parent/
+      administration/
+
+    services/
+      auth/
+      database/
+      storage/
+      notifications/
+      integrations/
+
+    data/
+      development/
+      seed/
+
+    hooks/
+    stores/
+    schemas/
+    types/
+    utils/
+    styles/
+
+  firebase/
+    firestore.rules
+    firestore.indexes.json
+    storage.rules/
+
+  functions/
+    src/
+
+  tests/
+    unit/
+    integration/
+    e2e/
+
+  .env.example
+  .gitignore
+  README.md
+  LICENSE
+  package.json
+  tsconfig.json
+  vite.config.ts
+
+You may adjust this structure if necessary.
+
+Avoid unnecessary files.
+
+Keep related functionality together.
+
+Do not place the entire application inside one file.
+
+# 35. IMPORTANT IMPLEMENTATION RULES
+
+These instructions are mandatory.
+
+1. Build the actual product, not merely a prototype.
+
+2. Do not stop at planning, wireframes, or architecture explanations.
+
+3. Make sensible decisions independently.
+
+4. Do not ask me to choose every small technical detail.
+
+5. Do not hardcode user data, credentials, permissions, courses, subjects, or URLs into components.
+
+6. Use configuration, database records, environment variables, and centralized data models appropriately.
+
+7. Do not use fake backend operations.
+
+8. Do not make buttons that do nothing.
+
+9. Do not leave important features as TODO comments.
+
+10. Do not use placeholder APIs while claiming that real integrations work.
+
+11. Do not expose private keys or credentials.
+
+12. Do not use unrestricted database security rules.
+
+13. Do not execute untrusted code on the main server.
+
+14. Do not invent student results or educational achievements.
+
+15. Do not introduce paid services without explaining their necessity.
+
+16. Do not install unnecessary dependencies.
+
+17. Do not sacrifice performance for visual decoration.
+
+18. Do not sacrifice accessibility for aesthetics.
+
+19. Do not sacrifice security for convenience.
+
+20. Do not create an application that only works on your development environment.
+
+21. Inspect existing files before modifying them.
+
+22. Preserve working functionality.
+
+23. Use compatible package versions.
+
+24. Test important functionality.
+
+25. Fix errors rather than hiding them.
+
+26. Provide clear instructions whenever manual configuration is genuinely required.
+
+27. Make the product easy to maintain and extend.
+
+28. Keep the architecture ready for future storage, backend, AI, and integrations.
+
+29. Never claim that an external integration is functional without verifying it.
+
+30. Deliver the most complete implementation that the available environment and tools genuinely support.
+
+# 36. EXECUTION INSTRUCTIONS — BUILD THE COMPLETE PRODUCT
+
+Unlike a planning exercise, I want you to implement the complete product in this task.
+
+Take as much time and reasoning as necessary.
+
+Think through the architecture before making irreversible decisions.
+
+Inspect the available development environment and its capabilities.
+
+Then build the actual application.
+
+Do not unnecessarily stop after each feature to request approval.
+
+Make coherent implementation decisions and continue until the application is as complete as the environment allows.
+
+Work through the following internally:
+
+- Product architecture.
+- Design system.
+- Database schema.
+- Authentication.
+- Permissions.
+- Core application.
+- Educational content.
+- Lesson player.
+- Interactive mathematics.
+- Interactive science.
+- Programming environment.
+- Assessments.
+- Student dashboard.
+- Teacher dashboard.
+- Parent dashboard.
+- Administration dashboard.
+- Storage.
+- Progress tracking.
+- Notifications.
+- Security.
+- Accessibility.
+- Performance.
+- Testing.
+- Documentation.
+- Deployment.
+
+If a required API, external service, account, or secret is unavailable, do not fabricate it.
+
+Implement everything possible around that missing dependency.
+
+Clearly explain what needs to be configured and why.
+
+If a decision genuinely requires my input, ask a concise, specific question rather than guessing.
+
+Prefer free and low-cost solutions.
+
+The product should be capable of starting locally without requiring optional integrations.
+
+# 37. FINAL ACCEPTANCE CRITERIA
+
+The project is only considered complete when:
+
+- It starts successfully in VS Code.
+- Dependencies install correctly.
+- The development server works.
+- The production build succeeds.
+- The main interface is complete.
+- Responsive layouts work.
+- Authentication is properly integrated or its development mode is clearly separated.
+- User roles and permissions are implemented.
+- Students can explore real course structures.
+- Lessons work.
+- Learning progress is persisted through the configured data provider.
+- Interactive mathematics works.
+- Science demonstrations work.
+- Programming exercises have an honest execution implementation.
+- Assessments work.
+- Teachers can manage educational content.
+- Parents have appropriate authorized access.
+- Administrators can manage the platform.
+- Storage is integrated or properly isolated behind an adapter.
+- Security rules are implemented and tested where applicable.
+- The application does not expose secrets.
+- No critical known errors remain.
+- The application has been tested.
+- The README is complete.
+- GitHub preparation is complete.
+- Vercel deployment is prepared.
+- Netlify deployment is prepared.
+
+Do not call the application production-ready merely because the homepage looks attractive.
+
+It must be a coherent, functional, secure, maintainable educational product.
+
+# 38. YOUR FINAL OBJECTIVE
+
+I want you to approach this as if you are building an educational technology startup's flagship product.
+
+Make it exceptionally polished.
+
+Make it genuinely useful.
+
+Make it technically sound.
+
+Make it secure.
+
+Make it lightweight.
+
+Make it easy to operate.
+
+Make it easy to maintain.
+
+Make it easy to deploy.
+
+Make it capable of growing from an individual learning application into a platform that can serve real schools and educational institutions.
+
+I want clean, professional, pure code with excellent separation of concerns.
+
+I want the application to work properly when cloned from GitHub and opened in Visual Studio Code.
+
+I want the architecture to support future backend services, authentication providers, storage, AI assistance, and other integrations without requiring a complete rewrite.
+
+I want the best possible implementation, not a quick demonstration.
+
+Take your time, reason carefully, implement thoroughly, test honestly, and deliver a finished product that exceeds ordinary expectations.
+
+BEGIN BUILDING THE COMPLETE APPLICATION NOW.
+
+Do not respond with only a plan. Build the actual application and deliver the working source code and all necessary documentation.
